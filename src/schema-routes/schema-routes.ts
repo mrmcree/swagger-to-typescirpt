@@ -1,5 +1,7 @@
 import { consola } from "consola";
 import lodash from "lodash";
+import { pinyin } from "pinyin-pro";
+
 import type {
   GenerateApiConfiguration,
   ParsedRoute,
@@ -502,11 +504,10 @@ export class SchemaRoutes {
           this.config.Ts.UnionType(
             responseInfos.map(
               (response) => `{
-      data: ${response.type}, status: ${response.status}, statusCode: ${
-        response.status
-      }, statusText: "${response.description}", ${handleResponseHeaders(
-        response.headers,
-      )} config: {} }`,
+      data: ${response.type}, status: ${response.status}, statusCode: ${response.status
+                }, statusText: "${response.description}", ${handleResponseHeaders(
+                  response.headers,
+                )} config: {} }`,
             ),
           ) || this.config.Ts.Keyword.Any,
       },
@@ -811,8 +812,7 @@ export class SchemaRoutes {
 
       consola.warn(
         `Module "${moduleName}" already has method "${routeName}()".`,
-        `This method has been renamed to "${
-          routeName + routeNameDuplicatesMap.get(duplicateIdentifier)
+        `This method has been renamed to "${routeName + routeNameDuplicatesMap.get(duplicateIdentifier)
         }()" to solve conflict names.`,
       );
     } else {
@@ -865,11 +865,18 @@ export class SchemaRoutes {
 
     const routeId = generateId();
     const firstTag = tags && tags.length > 0 ? tags[0] : null;
-    const moduleName =
+    let moduleName =
       moduleNameFirstTag && firstTag
         ? lodash.camelCase(firstTag)
         : // @ts-expect-error TS(2345) FIXME: Argument of type 'unknown' is not assignable to pa... Remove this comment to see the full error message
-          lodash.camelCase(lodash.compact(route.split("/"))[moduleNameIndex]);
+        lodash.camelCase(lodash.compact(route.split("/"))[moduleNameIndex]);
+    // 判断是不是中文
+    if (/[\u4e00-\u9fa5]/.test(moduleName)) {
+
+      moduleName = pinyin(moduleName, { toneType: "none" }).replace(/\s+/g, '')
+    }
+
+
     let hasSecurity = !!globalSecurity?.length;
     if (security) {
       hasSecurity = security.length > 0;
@@ -960,20 +967,20 @@ export class SchemaRoutes {
 
     const queryType = routeParams.query.length
       ? this.schemaParserFabric.getInlineParseContent(queryObjectSchema, null, [
-          typeName,
-        ])
+        typeName,
+      ])
       : null;
     const pathType = routeParams.path.length
       ? this.schemaParserFabric.getInlineParseContent(pathObjectSchema, null, [
-          typeName,
-        ])
+        typeName,
+      ])
       : null;
     const headersType = routeParams.header.length
       ? this.schemaParserFabric.getInlineParseContent(
-          headersObjectSchema,
-          null,
-          [typeName],
-        )
+        headersObjectSchema,
+        null,
+        [typeName],
+      )
       : null;
 
     const nameResolver = new SpecificArgNameResolver(
@@ -984,46 +991,46 @@ export class SchemaRoutes {
     const specificArgs = {
       query: queryType
         ? {
-            name: nameResolver.resolve(RESERVED_QUERY_ARG_NAMES),
-            optional: this.schemaParserFabric.parseSchema(
-              queryObjectSchema,
-              null,
-              [routeName.usage],
-            ).allFieldsAreOptional,
-            type: queryType,
-          }
+          name: nameResolver.resolve(RESERVED_QUERY_ARG_NAMES),
+          optional: this.schemaParserFabric.parseSchema(
+            queryObjectSchema,
+            null,
+            [routeName.usage],
+          ).allFieldsAreOptional,
+          type: queryType,
+        }
         : void 0,
       body: requestBodyInfo.type
         ? {
-            name: nameResolver.resolve([
-              requestBodyInfo.paramName,
-              ...RESERVED_BODY_ARG_NAMES,
-            ]),
-            optional: !requestBodyInfo.required,
-            type: requestBodyInfo.type,
-          }
+          name: nameResolver.resolve([
+            requestBodyInfo.paramName,
+            ...RESERVED_BODY_ARG_NAMES,
+          ]),
+          optional: !requestBodyInfo.required,
+          type: requestBodyInfo.type,
+        }
         : void 0,
       pathParams: pathType
         ? {
-            name: nameResolver.resolve(RESERVED_PATH_ARG_NAMES),
-            optional: this.schemaParserFabric.parseSchema(
-              pathObjectSchema,
-              null,
-              [routeName.usage],
-            ).allFieldsAreOptional,
-            type: pathType,
-          }
+          name: nameResolver.resolve(RESERVED_PATH_ARG_NAMES),
+          optional: this.schemaParserFabric.parseSchema(
+            pathObjectSchema,
+            null,
+            [routeName.usage],
+          ).allFieldsAreOptional,
+          type: pathType,
+        }
         : void 0,
       headers: headersType
         ? {
-            name: nameResolver.resolve(RESERVED_HEADER_ARG_NAMES),
-            optional: this.schemaParserFabric.parseSchema(
-              headersObjectSchema,
-              null,
-              [routeName.usage],
-            ).allFieldsAreOptional,
-            type: headersType,
-          }
+          name: nameResolver.resolve(RESERVED_HEADER_ARG_NAMES),
+          optional: this.schemaParserFabric.parseSchema(
+            headersObjectSchema,
+            null,
+            [routeName.usage],
+          ).allFieldsAreOptional,
+          type: headersType,
+        }
         : void 0,
     };
 

@@ -300,8 +300,8 @@ export class CodeGenProcess {
       rawTypeData.type
     ]
       ? this.schemaParserFabric.schemaFormatters.base[rawTypeData.type](
-          rawTypeData,
-        )
+        rawTypeData,
+      )
       : rawTypeData;
     const {
       typeIdentifier,
@@ -368,10 +368,7 @@ export class CodeGenProcess {
       if (generateRouteTypes) {
         const outOfModuleRouteContent = this.templatesWorker.renderTemplate(
           templatesToRender.routeTypes,
-          {
-            ...configuration,
-            route: configuration.routes.$outOfModule,
-          },
+          configuration,
         );
 
         modularApiFileInfos.push(
@@ -385,10 +382,7 @@ export class CodeGenProcess {
       if (generateClient) {
         const outOfModuleApiContent = this.templatesWorker.renderTemplate(
           templatesToRender.api,
-          {
-            ...configuration,
-            route: configuration.routes.$outOfModule,
-          },
+          configuration,
         );
 
         modularApiFileInfos.push(
@@ -402,38 +396,46 @@ export class CodeGenProcess {
     }
 
     if (routes.combined) {
-      for (const route of routes.combined) {
+      for (const routeGroup of routes.combined) {
         if (generateRouteTypes) {
+          const singleModuleConfig = {
+            ...configuration,
+            routes: {
+              combined: [routeGroup]
+            }
+          };
+
           const routeModuleContent = this.templatesWorker.renderTemplate(
             templatesToRender.routeTypes,
-            {
-              ...configuration,
-              route,
-            },
+            singleModuleConfig,
           );
 
           modularApiFileInfos.push(
             ...(await this.createOutputFileInfo(
               configuration,
-              pascalCase(`${route.moduleName}_Route`),
+              pascalCase(`${routeGroup.moduleName}_Route`),
               routeModuleContent,
             )),
           );
         }
 
         if (generateClient) {
+          const singleModuleConfig = {
+            ...configuration,
+            routes: {
+              combined: [routeGroup]
+            }
+          };
+
           const apiModuleContent = this.templatesWorker.renderTemplate(
             templatesToRender.api,
-            {
-              ...configuration,
-              route,
-            },
+            singleModuleConfig,
           );
 
           modularApiFileInfos.push(
             ...(await this.createOutputFileInfo(
               configuration,
-              pascalCase(route.moduleName),
+              pascalCase(routeGroup.moduleName),
               apiModuleContent,
             )),
           );
@@ -452,13 +454,13 @@ export class CodeGenProcess {
       )),
       ...(generateClient
         ? await this.createOutputFileInfo(
+          configuration,
+          fileNames.httpClient,
+          this.templatesWorker.renderTemplate(
+            templatesToRender.httpClient,
             configuration,
-            fileNames.httpClient,
-            this.templatesWorker.renderTemplate(
-              templatesToRender.httpClient,
-              configuration,
-            ),
-          )
+          ),
+        )
         : []),
       ...modularApiFileInfos,
     ];
@@ -480,20 +482,20 @@ export class CodeGenProcess {
             configuration,
           ),
           generateRouteTypes &&
-            this.templatesWorker.renderTemplate(
-              templatesToRender.routeTypes,
-              configuration,
-            ),
+          this.templatesWorker.renderTemplate(
+            templatesToRender.routeTypes,
+            configuration,
+          ),
           generateClient &&
-            this.templatesWorker.renderTemplate(
-              templatesToRender.httpClient,
-              configuration,
-            ),
+          this.templatesWorker.renderTemplate(
+            templatesToRender.httpClient,
+            configuration,
+          ),
           generateClient &&
-            this.templatesWorker.renderTemplate(
-              templatesToRender.api,
-              configuration,
-            ),
+          this.templatesWorker.renderTemplate(
+            templatesToRender.api,
+            configuration,
+          ),
         ])
         .join("\n"),
     );

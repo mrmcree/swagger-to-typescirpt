@@ -37,7 +37,8 @@
   "scripts": {
     "build": "tsdown",
     "cli:help": "node index.js -h",
-    "cli:json": "node index.js -r -d -p ./swagger-test-cli.json -n swagger-test-cli.ts",
+    "cli:json": "bun run index.ts generate --extract-enums --union-enums --modular --module-name-first-tag --clean-output --extract-request-params --extract-request-body --extract-response-body --axios --templates ./templates/custom --path ./openapi.json -o ./apis",
+    "cli:json:with-index": "npm run cli:json && node scripts/generate-index.js",
     "cli:yaml": "node index.js -r -d -p ./swagger-test-cli.yaml -n swagger-test-cli.ts",
     "format": "biome format --write .",
     "format:check": "biome format .",
@@ -57,6 +58,7 @@
     "js-yaml": "^4.1.0",
     "lodash": "^4.17.21",
     "nanoid": "^5.1.5",
+    "pinyin-pro": "^3.26.0",
     "swagger-schema-official": "2.0.0-bab6bed",
     "swagger2openapi": "^7.0.8",
     "typescript": "~5.8.3"

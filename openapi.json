@@ -1,0 +1,1325 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "结构化病历",
+    "description": "",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "首页"
+    },
+    {
+      "name": "云课堂"
+    }
+  ],
+  "paths": {
+    "/admin/index/index": {
+      "get": {
+        "summary": "初始用户数据",
+        "x-apifox-folder": "首页",
+        "x-apifox-status": "developing",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "首页"
+        ],
+        "parameters": [
+          {
+            "name": "batoken",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "{{batoken}}",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "server",
+            "in": "header",
+            "description": "",
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "x-apifox-orders": [],
+                  "x-apifox-ignore-properties": []
+                }
+              }
+            }
+          }
+        },
+        "x-run-in-apifox": "https://apifox.com/web/project/6379472/apis/api-295146845-run",
+        "security": []
+      }
+    },
+    "/admin/index/login": {
+      "post": {
+        "summary": "登录",
+        "x-apifox-folder": "首页",
+        "x-apifox-status": "developing",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "首页"
+        ],
+        "parameters": [
+          {
+            "name": "server",
+            "in": "header",
+            "description": "",
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "type": "string",
+                    "example": "admin"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "123456"
+                  },
+                  "keep": {
+                    "type": "string",
+                    "example": "true"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer"
+                    },
+                    "msg": {
+                      "type": "string"
+                    },
+                    "time": {
+                      "type": "integer"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "userInfo": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "username": {
+                              "type": "string"
+                            },
+                            "nickname": {
+                              "type": "string"
+                            },
+                            "avatar": {
+                              "type": "string"
+                            },
+                            "last_login_time": {
+                              "type": "string"
+                            },
+                            "token": {
+                              "type": "string"
+                            },
+                            "refresh_token": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "username",
+                            "nickname",
+                            "avatar",
+                            "last_login_time",
+                            "token",
+                            "refresh_token"
+                          ],
+                          "x-apifox-ignore-properties": [],
+                          "x-apifox-orders": [
+                            "id",
+                            "username",
+                            "nickname",
+                            "avatar",
+                            "last_login_time",
+                            "token",
+                            "refresh_token"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "userInfo"
+                      ],
+                      "x-apifox-ignore-properties": [],
+                      "x-apifox-orders": [
+                        "userInfo"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "msg",
+                    "time",
+                    "data"
+                  ],
+                  "x-apifox-ignore-properties": [],
+                  "x-apifox-orders": [
+                    "code",
+                    "msg",
+                    "time",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "x-run-in-apifox": "https://apifox.com/web/project/6379472/apis/api-295152429-run",
+        "security": []
+      }
+    },
+    "/admin/cloud.HospitalInfo/createHospitalInfo": {
+      "post": {
+        "summary": "医院信息填写",
+        "x-apifox-folder": "云课堂",
+        "x-apifox-status": "developing",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "云课堂"
+        ],
+        "parameters": [
+          {
+            "name": "server",
+            "in": "header",
+            "description": "",
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "hospital_id": {
+                    "type": "integer",
+                    "description": "医院id"
+                  },
+                  "hospital_name": {
+                    "type": "string",
+                    "description": "医院名称"
+                  },
+                  "hospital_address": {
+                    "type": "string",
+                    "description": "医院地址"
+                  },
+                  "phone_number": {
+                    "type": "string",
+                    "description": "咨询热线"
+                  },
+                  "server_day_start": {
+                    "type": "string",
+                    "description": "服务开始日期"
+                  },
+                  "server_day_end": {
+                    "type": "string",
+                    "description": "服务结束日期"
+                  },
+                  "server_time_start": {
+                    "type": "string",
+                    "description": "服务开始时间"
+                  },
+                  "server_time_end": {
+                    "type": "string",
+                    "description": "服务结束时间"
+                  },
+                  "navigation_location": {
+                    "type": "string",
+                    "description": "导航位置"
+                  },
+                  "header_picture": {
+                    "type": "string",
+                    "description": "头图图片"
+                  },
+                  "roll_picture": {
+                    "type": "array",
+                    "description": "滚图设置"
+                  },
+                  "module": {
+                    "type": "array",
+                    "description": "模块"
+                  }
+                },
+                "required": [
+                  "module"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "x-apifox-ignore-properties": [],
+                  "x-apifox-orders": []
+                }
+              }
+            }
+          }
+        },
+        "x-run-in-apifox": "https://apifox.com/web/project/6379472/apis/api-295461697-run",
+        "security": []
+      }
+    },
+    "/admin/cloud.HospitalInfo/detail": {
+      "get": {
+        "summary": "医院信息详情",
+        "x-apifox-folder": "云课堂",
+        "x-apifox-status": "developing",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "云课堂"
+        ],
+        "parameters": [
+          {
+            "name": "server",
+            "in": "header",
+            "description": "",
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "hospital_id": {
+                    "type": "string",
+                    "description": "医院id"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "x-apifox-ignore-properties": [],
+                  "x-apifox-orders": []
+                }
+              }
+            }
+          }
+        },
+        "x-run-in-apifox": "https://apifox.com/web/project/6379472/apis/api-295462131-run",
+        "security": []
+      }
+    },
+    "/admin/cloud.ClassroomCategory/categoryList": {
+      "get": {
+        "summary": "云课堂创建分类选择",
+        "x-apifox-folder": "云课堂",
+        "x-apifox-status": "developing",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "云课堂"
+        ],
+        "parameters": [
+          {
+            "name": "server",
+            "in": "header",
+            "description": "",
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "x-apifox-ignore-properties": [],
+                  "x-apifox-orders": []
+                }
+              }
+            }
+          }
+        },
+        "x-run-in-apifox": "https://apifox.com/web/project/6379472/apis/api-295462508-run",
+        "security": []
+      }
+    },
+    "/admin/cloud.ClassroomCategory/index": {
+      "get": {
+        "summary": "云课堂分类列表",
+        "x-apifox-folder": "云课堂",
+        "x-apifox-status": "developing",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "云课堂"
+        ],
+        "parameters": [
+          {
+            "name": "server",
+            "in": "header",
+            "description": "",
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "x-apifox-ignore-properties": [],
+                  "x-apifox-orders": []
+                }
+              }
+            }
+          }
+        },
+        "x-run-in-apifox": "https://apifox.com/web/project/6379472/apis/api-295462736-run",
+        "security": []
+      }
+    },
+    "/admin/cloud.ClassroomCategory/createCategory": {
+      "post": {
+        "summary": "云课堂分类创建",
+        "x-apifox-folder": "云课堂",
+        "x-apifox-status": "developing",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "云课堂"
+        ],
+        "parameters": [
+          {
+            "name": "server",
+            "in": "header",
+            "description": "",
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "description": "分类名称"
+                  },
+                  "sort": {
+                    "type": "integer",
+                    "description": "排序"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "x-apifox-ignore-properties": [],
+                  "x-apifox-orders": []
+                }
+              }
+            }
+          }
+        },
+        "x-run-in-apifox": "https://apifox.com/web/project/6379472/apis/api-295464379-run",
+        "security": []
+      }
+    },
+    "/admin/cloud.ClassroomCategory/updateCategory": {
+      "post": {
+        "summary": "云课堂分类编辑",
+        "x-apifox-folder": "云课堂",
+        "x-apifox-status": "developing",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "云课堂"
+        ],
+        "parameters": [
+          {
+            "name": "server",
+            "in": "header",
+            "description": "",
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "分类名称"
+                  },
+                  "sort": {
+                    "type": "string",
+                    "description": "排序"
+                  },
+                  "status": {
+                    "type": "string",
+                    "description": "状态 0 关闭;1开启"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "x-apifox-ignore-properties": [],
+                  "x-apifox-orders": []
+                }
+              }
+            }
+          }
+        },
+        "x-run-in-apifox": "https://apifox.com/web/project/6379472/apis/api-295465914-run",
+        "security": []
+      }
+    },
+    "/admin/cloud.ClassroomCategory/delCategory": {
+      "post": {
+        "summary": "云课堂删除分类",
+        "x-apifox-folder": "云课堂",
+        "x-apifox-status": "developing",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "云课堂"
+        ],
+        "parameters": [
+          {
+            "name": "server",
+            "in": "header",
+            "description": "",
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "x-apifox-ignore-properties": [],
+                  "x-apifox-orders": []
+                }
+              }
+            }
+          }
+        },
+        "x-run-in-apifox": "https://apifox.com/web/project/6379472/apis/api-295466064-run",
+        "security": []
+      }
+    },
+    "/admin/cloud.ClassroomCourse/index": {
+      "get": {
+        "summary": "课程列表",
+        "x-apifox-folder": "云课堂",
+        "x-apifox-status": "developing",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "云课堂"
+        ],
+        "parameters": [
+          {
+            "name": "title",
+            "in": "query",
+            "description": "标题",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category_id",
+            "in": "query",
+            "description": "分类id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "状态",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "is_top",
+            "in": "query",
+            "description": "置顶",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "is_hot",
+            "in": "query",
+            "description": "热门",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "server",
+            "in": "header",
+            "description": "",
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "x-apifox-ignore-properties": [],
+                  "x-apifox-orders": []
+                }
+              }
+            }
+          }
+        },
+        "x-run-in-apifox": "https://apifox.com/web/project/6379472/apis/api-295468521-run",
+        "security": []
+      }
+    },
+    "/admin/cloud.ClassroomCourse/createCourse": {
+      "post": {
+        "summary": "创建课程",
+        "x-apifox-folder": "云课堂",
+        "x-apifox-status": "developing",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "云课堂"
+        ],
+        "parameters": [
+          {
+            "name": "server",
+            "in": "header",
+            "description": "",
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "category_id": {
+                    "type": "string",
+                    "description": "分类id"
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "标题"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "类型"
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "内容"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "x-apifox-ignore-properties": [],
+                  "x-apifox-orders": []
+                }
+              }
+            }
+          }
+        },
+        "x-run-in-apifox": "https://apifox.com/web/project/6379472/apis/api-295471885-run",
+        "security": []
+      }
+    },
+    "/admin/cloud.ClassroomCourse/updateCourse": {
+      "post": {
+        "summary": "编辑课程",
+        "x-apifox-folder": "云课堂",
+        "x-apifox-status": "developing",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "云课堂"
+        ],
+        "parameters": [
+          {
+            "name": "server",
+            "in": "header",
+            "description": "",
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "category_id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "content": {
+                    "type": "string"
+                  },
+                  "sort": {
+                    "type": "string",
+                    "description": "排序"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "x-apifox-ignore-properties": [],
+                  "x-apifox-orders": []
+                }
+              }
+            }
+          }
+        },
+        "x-run-in-apifox": "https://apifox.com/web/project/6379472/apis/api-295475635-run",
+        "security": []
+      }
+    },
+    "/admin/cloud.ClassroomCourse/changeIsHot": {
+      "post": {
+        "summary": "热门状态修改",
+        "x-apifox-folder": "云课堂",
+        "x-apifox-status": "developing",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "云课堂"
+        ],
+        "parameters": [
+          {
+            "name": "server",
+            "in": "header",
+            "description": "",
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "is_hot": {
+                    "type": "string",
+                    "description": "1热门 0非热门"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "x-apifox-ignore-properties": [],
+                  "x-apifox-orders": []
+                }
+              }
+            }
+          }
+        },
+        "x-run-in-apifox": "https://apifox.com/web/project/6379472/apis/api-295477232-run",
+        "security": []
+      }
+    },
+    "/admin/cloud.ClassroomCourse/changeIsTop": {
+      "post": {
+        "summary": "置顶状态修改",
+        "x-apifox-folder": "云课堂",
+        "x-apifox-status": "developing",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "云课堂"
+        ],
+        "parameters": [
+          {
+            "name": "server",
+            "in": "header",
+            "description": "",
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "is_top": {
+                    "type": "string",
+                    "description": "1置顶 0 非置顶"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "x-apifox-ignore-properties": [],
+                  "x-apifox-orders": []
+                }
+              }
+            }
+          }
+        },
+        "x-run-in-apifox": "https://apifox.com/web/project/6379472/apis/api-295477890-run",
+        "security": []
+      }
+    },
+    "/admin/cloud.ClassroomCourse/changeIsOff": {
+      "post": {
+        "summary": "下架状态修改",
+        "x-apifox-folder": "云课堂",
+        "x-apifox-status": "developing",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "云课堂"
+        ],
+        "parameters": [
+          {
+            "name": "server",
+            "in": "header",
+            "description": "",
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "is_off": {
+                    "type": "string",
+                    "description": "1 下架 0未下架"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "x-apifox-ignore-properties": [],
+                  "x-apifox-orders": []
+                }
+              }
+            }
+          }
+        },
+        "x-run-in-apifox": "https://apifox.com/web/project/6379472/apis/api-295478400-run",
+        "security": []
+      }
+    },
+    "/admin/cloud.ClassroomCourse/changeStatus": {
+      "post": {
+        "summary": "启用状态修改",
+        "x-apifox-folder": "云课堂",
+        "x-apifox-status": "developing",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "云课堂"
+        ],
+        "parameters": [
+          {
+            "name": "server",
+            "in": "header",
+            "description": "",
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string",
+                    "description": "1启用 0 停用"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "x-apifox-ignore-properties": [],
+                  "x-apifox-orders": []
+                }
+              }
+            }
+          }
+        },
+        "x-run-in-apifox": "https://apifox.com/web/project/6379472/apis/api-295479230-run",
+        "security": []
+      }
+    },
+    "/admin/cloud.ClassroomCategory/changeCategoryStatus": {
+      "post": {
+        "summary": "分类状态修改",
+        "x-apifox-folder": "云课堂",
+        "x-apifox-status": "developing",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "云课堂"
+        ],
+        "parameters": [
+          {
+            "name": "server",
+            "in": "header",
+            "description": "",
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string",
+                    "description": "状态"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "x-apifox-ignore-properties": [],
+                  "x-apifox-orders": []
+                }
+              }
+            }
+          }
+        },
+        "x-run-in-apifox": "https://apifox.com/web/project/6379472/apis/api-296967278-run",
+        "security": []
+      }
+    },
+    "/admin/cloud.ClassroomCategory/changeCategorySort": {
+      "post": {
+        "summary": "分类排序修改",
+        "x-apifox-folder": "云课堂",
+        "x-apifox-status": "developing",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "云课堂"
+        ],
+        "parameters": [
+          {
+            "name": "server",
+            "in": "header",
+            "description": "",
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "sort": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "x-apifox-ignore-properties": [],
+                  "x-apifox-orders": []
+                }
+              }
+            }
+          }
+        },
+        "x-run-in-apifox": "https://apifox.com/web/project/6379472/apis/api-296969459-run",
+        "security": []
+      }
+    },
+    "/admin/cloud.ClassroomCourse/delCourse": {
+      "post": {
+        "summary": "删除课程",
+        "x-apifox-folder": "云课堂",
+        "x-apifox-status": "developing",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "云课堂"
+        ],
+        "parameters": [
+          {
+            "name": "server",
+            "in": "header",
+            "description": "",
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "x-apifox-ignore-properties": [],
+                  "x-apifox-orders": []
+                }
+              }
+            }
+          }
+        },
+        "x-run-in-apifox": "https://apifox.com/web/project/6379472/apis/api-297073860-run",
+        "security": []
+      }
+    },
+    "/admin/cloud.ClassroomCourse/changeSort": {
+      "post": {
+        "summary": "课程排序修改",
+        "x-apifox-folder": "云课堂",
+        "x-apifox-status": "developing",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "云课堂"
+        ],
+        "parameters": [
+          {
+            "name": "server",
+            "in": "header",
+            "description": "",
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "sort": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "x-apifox-ignore-properties": [],
+                  "x-apifox-orders": []
+                }
+              }
+            }
+          }
+        },
+        "x-run-in-apifox": "https://apifox.com/web/project/6379472/apis/api-297089591-run",
+        "security": []
+      }
+    }
+  },
+  "components": {
+    "schemas": {},
+    "securitySchemes": {}
+  },
+  "servers": []
+}

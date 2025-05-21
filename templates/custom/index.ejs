@@ -1,0 +1,27 @@
+<%
+const { apiConfig, routes, utils, config } = it;
+const { _, require } = utils;
+
+// 获取所有模块名称
+const moduleNames = [];
+if (routes.combined) {
+  for (const { moduleName } of routes.combined) {
+    moduleNames.push(moduleName);
+  }
+}
+%>
+
+/* eslint-disable */
+// @ts-ignore
+export * from './types';
+
+<% if (routes.outOfModule && routes.outOfModule.length > 0) { %>
+export * from './api';
+<% } %>
+
+<% for (const moduleName of moduleNames) { %>
+export * from './<%= moduleName %>';
+<% if (config.generateVueQueryHooks) { %>
+export * from './<%= moduleName %>.vuequery';
+<% } %>
+<% } %>
